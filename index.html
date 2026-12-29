@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembentukan Karakter Tahun 1 · SK Belengu (Sesi 2027)</title>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --ink: #16231d;
+      --muted: #5a6c63;
+      --line: #d6e0da;
+      --brand: #176b43;
+      --brand-soft: #e6f3ec;
+      --accent: #0f4c81;
+      --danger: #b42318;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #145c39, #1d7a4d);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(20, 92, 57, 0.16);
+    }
+    .hero h1 { margin: 0 0 4px; font-size: 1.25rem; }
+    .hero p { margin: 0; font-size: 0.92rem; opacity: 0.92; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 820px) {
+      .grid { grid-template-columns: 1.15fr 0.85fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      color: var(--brand);
+    }
+
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .row2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: #fff;
+      margin-bottom: 10px;
+    }
+    textarea { min-height: 82px; resize: vertical; }
+
+    .elements {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .chk {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fafcfb;
+      font-size: 0.88rem;
+      margin: 0;
+      cursor: pointer;
+    }
+    .chk input { width: auto; margin: 0; }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-soft { background: var(--brand-soft); color: var(--brand); }
+    .btn-ghost { background: #eef2f0; color: var(--ink); }
+
+    .status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: none;
+      white-space: pre-line;
+    }
+    .status.ok { display: block; background: #e8f6ee; color: #135c36; border: 1px solid #b7e2c9; }
+    .status.err { display: block; background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+
+    .preview-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fcfdfb;
+      font-size: 0.88rem;
+    }
+    .preview-banner {
+      background: var(--brand);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .preview-sub {
+      background: var(--brand-soft);
+      color: var(--brand);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+    .saved-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 8px;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      padding: 18px;
+      max-height: 90vh;
+      overflow: auto;
+    }
+    code.block {
+      display: block;
+      background: #101814;
+      color: #d8f3e4;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 8px 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Pembentukan Karakter Tahun 1 · SK Belengu (Sesi 2027)</h1>
+      <p>Penataran Kurikulum Persekolahan 2027 (KP2027) · Jana PDF A4 &amp; Simpan Terus ke Google Drive</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Borang Laporan Harian</h2>
+
+        <div class="row2">
+          <div>
+            <label for="repDate">Tarikh</label>
+            <input id="repDate" type="date" value="2027-01-04" />
+          </div>
+          <div>
+            <label for="repTime">Masa</label>
+            <input id="repTime" type="text" value="9.40 - 9.55 pagi" />
+          </div>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label for="repClass">Tahun / Kelas</label>
+            <input id="repClass" type="text" value="1 Cemerlang" />
+          </div>
+          <div>
+            <label for="repWeek">Minggu &amp; Kod</label>
+            <select id="repWeek">
+              <option value="M1 (Isnin) · T1E2N2.3" selected>M1 (Isnin) · T1E2N2.3</option>
+              <option value="M1 (Selasa) · T1E2N2.4">M1 (Selasa) · T1E2N2.4</option>
+              <option value="M1 (Rabu) · T1E2N2.5">M1 (Rabu) · T1E2N2.5</option>
+              <option value="M1 (Khamis) · T1E2N2.6">M1 (Khamis) · T1E2N2.6</option>
+              <option value="M1 (Jumaat) · T1E2N2.7">M1 (Jumaat) · T1E2N2.7</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="repTeacher">Guru Bertugas (Kosongkan atau isi nama guru)</label>
+        <input id="repTeacher" type="text" placeholder="Taip nama guru bertugas..." autocomplete="off" />
+
+        <label>Elemen Teras Karakter</label>
+        <div class="elements">
+          <label class="chk"><input type="checkbox" class="elem-chk" value="Penyayang" checked /> Penyayang</label>
+          <label class="chk"><input type="checkbox" class="elem-chk" value="Berdaya Tahan" /> Berdaya Tahan</label>
+          <label class="chk"><input type="checkbox" class="elem-chk" value="Berupaya Memimpin" /> Berupaya Memimpin</label>
+          <label class="chk"><input type="checkbox" class="elem-chk" value="Warganegara Aktif" /> Warganegara Aktif</label>
+        </div>
+
+        <label for="repTheme">Aktiviti / Tema Harian</label>
+        <input id="repTheme" type="text" value="Selamat Datang ke Sekolah — Kasih Sayang &amp; Mesra" />
+
+        <label for="repObjective">Objektif</label>
+        <textarea id="repObjective">Murid dapat mengenal maksud dan contoh amalan "Selamat Datang ke Sekolah" (T1E2N2.3) dalam tempoh 15 minit.</textarea>
+
+        <label for="repNotes">Catatan Aktiviti &amp; Refleksi Guru</label>
+        <textarea id="repNotes">Melaksanakan aktiviti "Selamat Datang ke Sekolah" [T1E2N2.3] secara aktif. Murid menunjukkan respon positif.</textarea>
+
+        <div class="btns">
+          <button type="button" class="btn-primary" id="pdfBtn">Jana PDF (A4)</button>
+          <button type="button" class="btn-accent" id="driveBtn">☁️ Simpan Terus ke Drive</button>
+          <button type="button" class="btn-soft" id="saveRecordBtn">Simpan Rekod</button>
+          <button type="button" class="btn-ghost" id="settingsBtn">Tetapan Drive</button>
+        </div>
+
+        <div id="statusBox" class="status"></div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Pratonton Ringkas</h2>
+          <div class="preview-box">
+            <div class="preview-banner">
+              <div style="font-size:0.74rem;letter-spacing:0.4px;">SK BELENGU · TEMERLOH, PAHANG (SESI 2027 · KUMPULAN B)</div>
+              <div style="font-weight:700;font-size:0.98rem;">PENATARAN KURIKULUM PERSEKOLAHAN 2027 (KP2027)</div>
+            </div>
+            <div class="preview-sub">Pelaksanaan Aktiviti Program Pembentukan Karakter (15 minit) Sekolah Rendah</div>
+            <div class="meta-grid">
+              <div><strong>Tarikh:</strong> <span id="pvDate"></span></div>
+              <div><strong>Masa:</strong> <span id="pvTime"></span></div>
+              <div><strong>Kelas:</strong> <span id="pvClass"></span></div>
+              <div><strong>Minggu:</strong> <span id="pvWeek"></span></div>
+              <div style="grid-column:1/-1;"><strong>Guru Bertugas:</strong> <span id="pvTeacher">-</span></div>
+            </div>
+            <div style="margin-bottom:6px;"><strong>Elemen:</strong> <span id="pvElems"></span></div>
+            <div style="margin-bottom:6px;"><strong>Tema:</strong> <span id="pvTheme"></span></div>
+            <div style="margin-bottom:6px;"><strong>Objektif:</strong> <span id="pvObj"></span></div>
+            <div><strong>Refleksi:</strong> <span id="pvNotes"></span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <h2>Rekod Tersimpan (Peranti Ini)</h2>
+          <div id="savedList"><small style="color:var(--muted);">Belum ada rekod disimpan.</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal">
+      <h2 style="margin-top:0;color:var(--brand);">Tetapan Google Drive (Apps Script)</h2>
+      <label for="driveFolderId">Folder ID Google Drive</label>
+      <input id="driveFolderId" type="text" value="1MzuqFMvatrruBfQWhXpsehGJ8L7ZnTkd" />
+
+      <label for="gasUrl">URL Web App Google Apps Script (/exec)</label>
+      <input id="gasUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+
+      <label>Kod Rujukan <code>Code.gs</code></label>
+      <code class="block">function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const folderId = data.folderId || "1MzuqFMvatrruBfQWhXpsehGJ8L7ZnTkd";
+    const folder = DriveApp.getFolderById(folderId);
+    const bytes = Utilities.base64Decode(data.base64Pdf);
+    const blob = Utilities.newBlob(bytes, "application/pdf", data.fileName);
+    const file = folder.createFile(blob);
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true, id: file.getId(), url: file.getUrl() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</code>
+
+      <div class="btns">
+        <button type="button" class="btn-primary" id="saveSettingsBtn">Simpan Tetapan</button>
+        <button type="button" class="btn-ghost" id="closeSettingsBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_FOLDER_ID = "1MzuqFMvatrruBfQWhXpsehGJ8L7ZnTkd";
+    const STORAGE_KEYS = {
+      RECORDS: "kp2027_records_v1",
+      GAS_URL: "kp2027_gas_url_v1",
+      FOLDER_ID: "kp2027_folder_id_v1"
+    };
+
+    function setStatus(msg, isErr = false) {
+      const box = document.getElementById("statusBox");
+      box.textContent = msg;
+      box.className = "status " + (isErr ? "err" : "ok");
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return "-";
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return isoDate;
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const days = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
+      const months = ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogo", "Sep", "Okt", "Nov", "Dis"];
+      return `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function getSelectedElements() {
+      return Array.from(document.querySelectorAll(".elem-chk"))
+        .filter(cb => cb.checked)
+        .map(cb => cb.value);
+    }
+
+    function sanitizeToken(str) {
+      return (str || "")
+        .replace(/[^A-Za-z0-9_-]+/g, "")
+        .slice(0, 24);
+    }
+
+    function buildFileName(form) {
+      const weekMatch = (form.week || "M1").match(/M\d+/i);
+      const dayMatch = (form.week || "").match(/\(([^)]+)\)/);
+      const weekPart = weekMatch ? weekMatch[0].toUpperCase() : "M1";
+      const dayPart = sanitizeToken(dayMatch ? dayMatch[1] : "Hari");
+      const classPart = sanitizeToken(form.klass) || "Tahun1";
+      const datePart = sanitizeToken(form.date) || "2027-01-04";
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const ss = String(now.getSeconds()).padStart(2, "0");
+      return `KP2027_${weekPart}_${dayPart}_${classPart}_${datePart}_${hh}${mm}${ss}.pdf`;
+    }
+
+    function getFormData() {
+      return {
+        date: document.getElementById("repDate").value.trim(),
+        time: document.getElementById("repTime").value.trim(),
+        klass: document.getElementById("repClass").value.trim(),
+        week: document.getElementById("repWeek").value.trim(),
+        teacher: document.getElementById("repTeacher").value.trim(),
+        elements: getSelectedElements(),
+        theme: document.getElementById("repTheme").value.trim(),
+        objective: document.getElementById("repObjective").value.trim(),
+        notes: document.getElementById("repNotes").value.trim()
+      };
+    }
+
+    function updatePreview() {
+      const f = getFormData();
+      document.getElementById("pvDate").textContent = formatDisplayDate(f.date);
+      document.getElementById("pvTime").textContent = f.time || "-";
+      document.getElementById("pvClass").textContent = f.klass || "-";
+      document.getElementById("pvWeek").textContent = f.week || "-";
+      document.getElementById("pvTeacher").textContent = f.teacher || "-";
+      document.getElementById("pvElems").textContent = f.elements.length ? f.elements.join(", ") : "-";
+      document.getElementById("pvTheme").textContent = f.theme || "-";
+      document.getElementById("pvObj").textContent = f.objective || "-";
+      document.getElementById("pvNotes").textContent = f.notes || "-";
+    }
+
+    function drawSchoolBadge(doc, x, y, size) {
+      const cx = x + size / 2;
+      const cy = y + size / 2;
+      const r = size / 2;
+      doc.setFillColor(255, 255, 255);
+      doc.circle(cx, cy, r, "F");
+      doc.setDrawColor(20, 92, 57);
+      doc.setLineWidth(0.7);
+      doc.circle(cx, cy, r - 0.6, "S");
+      doc.setTextColor(20, 92, 57);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(7.2);
+      doc.text("SKB", cx, cy + 2.3, { align: "center" });
+    }
+
+    function buildPdfDoc(form) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const pageW = 210;
+      const margin = 14;
+      const contentW = pageW - margin * 2;
+
+      // Header banner + logo/lencana SK Belengu
+      doc.setFillColor(23, 107, 67);
+      doc.rect(margin, 14, contentW, 24, "F");
+      drawSchoolBadge(doc, margin + 3.5, 17, 18);
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8.8);
+      doc.text("SK BELENGU · TEMERLOH, PAHANG (SESI 2027 · KUMPULAN B)", margin + 25, 22.5);
+
+      doc.setFontSize(12.2);
+      doc.text("PENATARAN KURIKULUM PERSEKOLAHAN 2027 (KP2027)", margin + 25, 31.5);
+
+      // Sub-banner
+      doc.setFillColor(230, 243, 236);
+      doc.rect(margin, 41, contentW, 9, "F");
+      doc.setTextColor(23, 107, 67);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9.5);
+      doc.text(
+        "Pelaksanaan Aktiviti Program Pembentukan Karakter (15 minit) Sekolah Rendah",
+        pageW / 2,
+        46.8,
+        { align: "center" }
+      );
+
+      // Metadata grid
+      let y = 59;
+      doc.setTextColor(22, 35, 29);
+      doc.setFontSize(9.8);
+
+      const drawRow = (leftLabel, leftVal, rightLabel, rightVal) => {
+        doc.setFont("helvetica", "bold");
+        doc.text(leftLabel, margin, y);
+        doc.setFont("helvetica", "normal");
+        doc.text(leftVal || "-", margin + 34, y);
+
+        if (rightLabel) {
+          doc.setFont("helvetica", "bold");
+          doc.text(rightLabel, margin + 104, y);
+          doc.setFont("helvetica", "normal");
+          doc.text(rightVal || "-", margin + 134, y);
+        }
+        doc.setDrawColor(214, 224, 218);
+        doc.line(margin, y + 2.6, margin + contentW, y + 2.6);
+        y += 9.2;
+      };
+
+      drawRow("Tarikh:", formatDisplayDate(form.date), "Masa:", form.time || "-");
+      drawRow("Tahun / Kelas:", form.klass || "-", "Minggu & Kod:", form.week || "-");
+
+      doc.setFont("helvetica", "bold");
+      doc.text("Guru Bertugas:", margin, y);
+      doc.setFont("helvetica", "normal");
+      doc.text(form.teacher || "-", margin + 34, y);
+      doc.setDrawColor(214, 224, 218);
+      doc.line(margin, y + 2.6, margin + contentW, y + 2.6);
+      y += 12;
+
+      // Elemen Teras Karakter
+      const allElems = ["Penyayang", "Berdaya Tahan", "Berupaya Memimpin", "Warganegara Aktif"];
+      const elemLine = allElems
+        .map(el => `${form.elements.includes(el) ? "[X]" : "[ ]"} ${el}`)
+        .join("  ");
+
+      doc.setFont("helvetica", "bold");
+      doc.text("Elemen Teras Karakter:", margin, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      const elemWrapped = doc.splitTextToSize(elemLine, contentW);
+      doc.text(elemWrapped, margin, y);
+      y += elemWrapped.length * 5.2 + 6;
+
+      // Tema
+      doc.setFont("helvetica", "bold");
+      doc.text("Aktiviti / Tema Harian:", margin, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      const themeWrapped = doc.splitTextToSize(form.theme || "-", contentW);
+      doc.text(themeWrapped, margin, y);
+      y += themeWrapped.length * 5.2 + 6;
+
+      // Objektif
+      doc.setFont("helvetica", "bold");
+      doc.text("Objektif:", margin, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      const objWrapped = doc.splitTextToSize(form.objective || "-", contentW);
+      doc.text(objWrapped, margin, y);
+      y += objWrapped.length * 5.2 + 7;
+
+      // Refleksi
+      doc.setFont("helvetica", "bold");
+      doc.text("Catatan Aktiviti & Refleksi Guru:", margin, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      const notesWrapped = doc.splitTextToSize(form.notes || "-", contentW);
+      doc.text(notesWrapped, margin, y);
+
+      // Ruang pengesahan ringkas
+      const sigY = 252;
+      doc.setDrawColor(160, 175, 168);
+      doc.line(margin, sigY, margin + 72, sigY);
+      doc.line(pageW - margin - 72, sigY, pageW - margin, sigY);
+      doc.setFontSize(8.5);
+      doc.setTextColor(90, 108, 99);
+      doc.text("Tandatangan Guru Bertugas", margin, sigY + 5);
+      doc.text("Disahkan oleh Pentadbir", pageW - margin - 72, sigY + 5);
+
+      // Footer
+      doc.setDrawColor(214, 224, 218);
+      doc.line(margin, 276, pageW - margin, 276);
+      doc.setFontSize(8.5);
+      doc.text("#kurikulumkita", margin, 282);
+      doc.text("Pembentukan Karakter Tahun 1 · SK @Belengu", pageW - margin, 282, { align: "right" });
+
+      return doc;
+    }
+
+    function renderSavedRecords() {
+      const listEl = document.getElementById("savedList");
+      let records = [];
+      try {
+        records = JSON.parse(localStorage.getItem(STORAGE_KEYS.RECORDS) || "[]");
+      } catch (_) {
+        records = [];
+      }
+
+      if (!records.length) {
+        listEl.innerHTML = '<small style="color:var(--muted);">Belum ada rekod disimpan.</small>';
+        return;
+      }
+
+      listEl.innerHTML = records.map((rec, idx) => `
+        <div class="saved-item">
+          <div>
+            <strong>${rec.week || "-"}</strong> · ${rec.klass || "-"}<br />
+            <small style="color:var(--muted);">${formatDisplayDate(rec.date)} · Guru: ${rec.teacher || "-"}</small>
+          </div>
+          <button type="button" class="btn-ghost" onclick="loadRecord(${idx})">Muat</button>
+        </div>
+      `).join("");
+    }
+
+    window.loadRecord = function(idx) {
+      let records = [];
+      try {
+        records = JSON.parse(localStorage.getItem(STORAGE_KEYS.RECORDS) || "[]");
+      } catch (_) {
+        return;
+      }
+      const rec = records[idx];
+      if (!rec) return;
+
+      document.getElementById("repDate").value = rec.date || "2027-01-04";
+      document.getElementById("repTime").value = rec.time || "";
+      document.getElementById("repClass").value = rec.klass || "";
+      document.getElementById("repWeek").value = rec.week || "M1 (Isnin) · T1E2N2.3";
+      document.getElementById("repTeacher").value = rec.teacher || "";
+      document.getElementById("repTheme").value = rec.theme || "";
+      document.getElementById("repObjective").value = rec.objective || "";
+      document.getElementById("repNotes").value = rec.notes || "";
+
+      const selected = Array.isArray(rec.elements) ? rec.elements : [];
+      document.querySelectorAll(".elem-chk").forEach(cb => {
+        cb.checked = selected.includes(cb.value);
+      });
+      updatePreview();
+      setStatus("Rekod dimuatkan ke borang.");
+    };
+
+    async function uploadToDrive() {
+      const gasUrl = (localStorage.getItem(STORAGE_KEYS.GAS_URL) || "").trim();
+      const folderId = (localStorage.getItem(STORAGE_KEYS.FOLDER_ID) || DEFAULT_FOLDER_ID).trim();
+
+      if (!gasUrl) {
+        document.getElementById("settingsModal").classList.add("open");
+        setStatus("Sila masukkan URL Web App Google Apps Script terlebih dahulu.", true);
+        return;
+      }
+
+      const form = getFormData();
+      const fileName = buildFileName(form);
+      const doc = buildPdfDoc(form);
+      const dataUri = doc.output("datauristring");
+      const base64Pdf = dataUri.split(",")[1] || "";
+
+      setStatus("Sedang memuat naik " + fileName + " ke Google Drive...");
+
+      try {
+        const res = await fetch(gasUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ folderId, fileName, base64Pdf })
+        });
+        const result = await res.json();
+        if (result && result.ok) {
+          setStatus("Berjaya disimpan ke Google Drive:\n" + fileName);
+        } else {
+          setStatus("Gagal simpan ke Drive: " + (result && result.error ? result.error : "Ralat tidak diketahui"), true);
+        }
+      } catch (err) {
+        setStatus("Ralat rangkaian / Apps Script: " + err.message, true);
+      }
+    }
+
+    function init() {
+      // Kosongkan nama guru secara lalai supaya setiap guru boleh isi sendiri
+      document.getElementById("repTeacher").value = "";
+      localStorage.removeItem("kp2027_teacher_v1");
+
+      document.getElementById("driveFolderId").value =
+        localStorage.getItem(STORAGE_KEYS.FOLDER_ID) || DEFAULT_FOLDER_ID;
+      document.getElementById("gasUrl").value =
+        localStorage.getItem(STORAGE_KEYS.GAS_URL) || "";
+
+      ["repDate", "repTime", "repClass", "repWeek", "repTeacher", "repTheme", "repObjective", "repNotes"]
+        .forEach(id => document.getElementById(id).addEventListener("input", updatePreview));
+
+      document.querySelectorAll(".elem-chk").forEach(cb => {
+        cb.addEventListener("change", updatePreview);
+      });
+
+      document.getElementById("pdfBtn").addEventListener("click", () => {
+        const form = getFormData();
+        const fileName = buildFileName(form);
+        const doc = buildPdfDoc(form);
+        doc.save(fileName);
+        setStatus("PDF A4 berjaya dijana: " + fileName);
+      });
+
+      document.getElementById("driveBtn").addEventListener("click", uploadToDrive);
+
+      document.getElementById("saveRecordBtn").addEventListener("click", () => {
+        const form = getFormData();
+        let records = [];
+        try {
+          records = JSON.parse(localStorage.getItem(STORAGE_KEYS.RECORDS) || "[]");
+        } catch (_) {
+          records = [];
+        }
+        records.unshift({ ...form, savedAt: new Date().toISOString() });
+        records = records.slice(0, 20);
+        localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(records));
+        renderSavedRecords();
+        setStatus("Rekod disimpan pada peranti ini (nama guru tidak dikunci untuk sesi seterusnya).");
+      });
+
+      const modal = document.getElementById("settingsModal");
+      document.getElementById("settingsBtn").addEventListener("click", () => modal.classList.add("open"));
+      document.getElementById("closeSettingsBtn").addEventListener("click", () => modal.classList.remove("open"));
+      document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+        const folderVal = document.getElementById("driveFolderId").value.trim() || DEFAULT_FOLDER_ID;
+        const gasVal = document.getElementById("gasUrl").value.trim();
+        localStorage.setItem(STORAGE_KEYS.FOLDER_ID, folderVal);
+        localStorage.setItem(STORAGE_KEYS.GAS_URL, gasVal);
+        modal.classList.remove("open");
+        setStatus("Tetapan Google Drive disimpan.");
+      });
+
+      updatePreview();
+      renderSavedRecords();
+    }
+
+    init();
+  </script>
+</body>
+</html>
