@@ -316,6 +316,8 @@
             </button>
           </div>
 
+          <button id="openPbkCentralBtn" type="button" class="w-full comic-btn rounded-xl bg-sky-700 hover:bg-sky-800 text-white px-4 py-3 text-sm font-bold">Buka borang pelaporan pusat SK Belengu</button>
+          <p class="text-xs text-slate-600">Minggu, kod dan elemen dipilih akan dibawa ke borang pusat. Log masuk menggunakan DELiMa guru yang ditetapkan.</p>
           <button id="saveRecordBtn" type="button" class="w-full comic-btn rounded-xl bg-amber-200 hover:bg-amber-300 text-slate-900 px-4 py-2 text-xs sm:text-sm font-extrabold">
             💾 Simpan Rekod ke Senarai
           </button>
@@ -1179,7 +1181,17 @@
       renderAll();
     });
 
-    document.getElementById("saveRecordBtn").addEventListener("click", () => {
+    document.getElementById("openPbkCentralBtn").addEventListener("click", () => {
+        const w = WEEKS_DATA[currentWeekIndex];
+        const u = new URL("https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbzsyfv1VEuz3Dsp9YjS_fxuCErSe6wnv98TEhMfUJ9riJaLMvqCqnCSBXeRZosajvc4/exec");
+        u.searchParams.set("modul","pbk");
+        u.searchParams.set("minggu",String(w.week));
+        if (/^T1E[1-4][A-Z0-9.]{1,36}$/i.test(w.kod)) u.searchParams.set("kod",w.kod);
+        const el=String(w.elem).replace(/^E[1-4]:\s*/,"");
+        if (["Penyayang","Berdaya Tahan","Berupaya Memimpin","Warganegara Aktif"].includes(el)) u.searchParams.set("elemen",el);
+        window.open(u.toString(),"_blank","noopener,noreferrer");
+      });
+      document.getElementById("saveRecordBtn").addEventListener("click", () => {
       const weekObj = WEEKS_DATA[currentWeekIndex];
       const teacher = document.getElementById("repTeacher").value.trim();
       if (teacher) localStorage.setItem(STORAGE_KEYS.TEACHER, teacher);
