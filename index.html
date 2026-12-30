@@ -316,7 +316,9 @@
             </button>
           </div>
 
-          <button id="openPbkCentralBtn" type="button" class="w-full comic-btn rounded-xl bg-sky-700 hover:bg-sky-800 text-white px-4 py-3 text-sm font-bold">Buka borang pelaporan pusat SK Belengu</button>
+          <button id="sendPbkSchoolBtn" type="button" class="w-full comic-btn rounded-xl bg-emerald-700 text-white px-4 py-3 text-sm font-bold">Hantar laporan terus ke Dashboard SK Belengu</button>
+          <p id="pbkSendStatus" role="status" class="text-xs text-slate-600">Gunakan DELiMa guru yang ditetapkan untuk menyimpan laporan pusat.</p>
+          <button id="openPbkCentralBtn" type="button" class="w-full comic-btn rounded-xl bg-sky-700 hover:bg-sky-800 text-white px-4 py-3 text-sm font-bold">Borang pusat alternatif SK Belengu</button>
           <p class="text-xs text-slate-600">Minggu, kod dan elemen dipilih akan dibawa ke borang pusat. Log masuk menggunakan DELiMa guru yang ditetapkan.</p>
           <button id="saveRecordBtn" type="button" class="w-full comic-btn rounded-xl bg-amber-200 hover:bg-amber-300 text-slate-900 px-4 py-2 text-xs sm:text-sm font-extrabold">
             💾 Simpan Rekod ke Senarai
@@ -1357,5 +1359,25 @@
       refreshDriveStatusUI();
     })();
   </script>
+
+<script>
+(function(){
+const btn=document.getElementById('sendPbkSchoolBtn'),status=document.getElementById('pbkSendStatus');
+const endpoint='https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbzsyfv1VEuz3Dsp9YjS_fxuCErSe6wnv98TEhMfUJ9riJaLMvqCqnCSBXeRZosajvc4/exec?modul=pbk-bridge';
+let popup=null,pending=null,timer=null,sent=false;
+function validGoogleOrigin(o){try{const u=new URL(o);return u.protocol==='https:'&&(u.hostname==='script.googleusercontent.com'||u.hostname.endsWith('-script.googleusercontent.com'));}catch(e){return false;}}
+function dateISO(s){if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;const m=s.match(/(\d{1,2})\s+(Jan|Feb|Mac|Apr|Mei|Jun|Jul|Ogo|Sep|Okt|Nov|Dis)\s+(\d{4})/i);if(!m)return '';const months=['jan','feb','mac','apr','mei','jun','jul','ogo','sep','okt','nov','dis'];return m[3]+'-'+String(months.indexOf(m[2].toLowerCase())+1).padStart(2,'0')+'-'+m[1].padStart(2,'0');}
+function finish(){clearTimeout(timer);btn.disabled=false;pending=null;sent=false;}
+window.addEventListener('message',function(e){if(!popup||!pending||!validGoogleOrigin(e.origin))return;try{if(e.source.top!==popup)return;}catch(err){return;}
+if(e.data&&e.data.type==='PBK_READY_V1'&&!sent){sent=true;status.textContent='Menghantar laporan ke rekod sekolah…';e.source.postMessage({type:'PBK_SAVE_V1',id:pending.token,record:pending},e.origin);}
+if(e.data&&e.data.type==='PBK_RESULT_V1'&&e.data.id===pending.token){status.textContent=e.data.ok?'Laporan berjaya disimpan ke Dashboard SK Belengu.':'Gagal disimpan. '+(e.data.message||'Semak akaun DELiMa.');try{popup.close();}catch(err){}finish();}});
+btn.addEventListener('click',function(){const w=WEEKS_DATA[currentWeekIndex];const date=dateISO(document.getElementById('repDate').value.trim());const elems=getSelectedElements();const notes=document.getElementById('repNotes').value.trim();const time=document.getElementById('repTime').value.trim();const klass=document.getElementById('repClass').value.trim();
+if(!date||!/^T1E[1-4][A-Z0-9.]+$/i.test(w.kod)||!elems.length||!notes||!time||!/^1\s*(C|Cemerlang)$/i.test(klass)){status.textContent='Semak tarikh, kod amalan, kelas 1 Cemerlang, masa, elemen dan catatan dahulu.';return;}
+if(!window.crypto||!crypto.randomUUID){status.textContent='Pelayar ini tidak menyokong sambungan. Gunakan borang pusat di bawah.';return;}
+pending={token:crypto.randomUUID(),tarikh:date,masa:time,minggu:w.week,kod:w.kod,elemen:elems.join(', '),catatan:notes,pdf:''};sent=false;popup=window.open(endpoint,'pbkSchoolBridge','popup,width=520,height=560');if(!popup){finish();status.textContent='Benarkan tetingkap timbul atau gunakan borang pusat di bawah.';return;}
+btn.disabled=true;status.textContent='Menyambung melalui DELiMa. Jika diminta, log masuk dalam tetingkap baharu.';timer=setTimeout(function(){status.textContent=sent?'Pengesahan belum diterima. Semak rekod sebelum cuba semula.':'Sambungan disekat atau tamat masa. Gunakan borang pusat di bawah.';try{popup.close();}catch(e){}finish();},60000);});
+})();
+</script>
+
 </body>
 </html>
